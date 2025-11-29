@@ -1,0 +1,19 @@
+{
+    "name": "Tech Support",
+    "description": "Dataset for technical product support",
+    "welcomeMessage": "Hello! I'm here to help with technical support questions.",
+    "defaultResponse": "I specialize in technical support. How can I assist you?",
+    "responses": {
+        "How do I reset my password?": "Click 'Forgot Password' on the login page and check your email.",
+        "Is the service down?": "Check our status page at status.website2.com for real-time updates.",
+        "How to update the software?": "Go to Settings > About > Check for Updates to get the latest version.",
+        "System requirements": "Our software requires Windows 10/macOS 10.14 or later, 4GB RAM minimum.",
+        "Contact technical support": "Our tech team is available 24/7 at tech@website2.com"
+    },
+    "keywords": {
+        "error": "Please share the specific error message and we'll help troubleshoot.",
+        "login": "Having login issues? Try clearing your browser cache or resetting your password.",
+        "install": "Download the installer from our website and run as administrator.",
+        "feature": "Check our documentation at docs.website2.com for all available features."
+    }
+}

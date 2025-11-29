@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Test</title>
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+    <h1>Chatbot Test Page</h1>
+    <p>Testing the chatbot functionality...</p>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-widget" class="chatbot-widget">
+        <div class="chatbot-header">
+            <h3>AI Assistant</h3>
+            <button id="close-chatbot" class="close-btn">×</button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="user-input" placeholder="Type your message...">
+            <button id="send-btn">Send</button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button id="chatbot-toggle" class="chatbot-toggle">💬</button>
+
+    <!-- Load scripts in correct order -->
+    <script src="js/dataset-loader.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/chatbot-config.js"></script>
+    
+    <script>
+    // Simple initialization with better error handling
+    document.addEventListener('DOMContentLoaded', async function() {
+        console.log('🚀 Starting chatbot initialization...');
+        
+        // Initialize chatbot once
+        if (!window.chatbot) {
+            window.chatbot = new Chatbot();
+            console.log('✅ Chatbot instance created');
+        }
+        
+        // Wait a bit for DOM to be fully ready
+        setTimeout(async () => {
+            try {
+                console.log('📁 Attempting to load dataset...');
+                
+                // Test with different paths - try them one by one
+                const pathsToTry = [
+                    './datasets/website1.json',
+                    'datasets/website1.json',
+                    '/datasets/website1.json',
+                    '../datasets/website1.json'
+                ];
+                
+                let loaded = false;
+                
+                for (let path of pathsToTry) {
+                    console.log(`🔍 Trying path: ${path}`);
+                    loaded = await window.chatbot.loadWebsiteDataset(path);
+                    if (loaded) {
+                        console.log(`✅ Success with path: ${path}`);
+                        break;
+                    }
+                }
+                
+                if (!loaded) {
+                    console.log('❌ All paths failed, using fallback dataset');
+                    // Load a fallback dataset directly
+                    loadFallbackDataset();
+                }
+                
+            } catch (error) {
+                console.error('💥 Initialization error:', error);
+                loadFallbackDataset();
+            }
+        }, 100);
+    });
+    
+    function loadFallbackDataset() {
+        const fallbackDataset = {
+            "name": "Fallback Dataset",
+            "description": "Fallback dataset for testing",
+            "welcomeMessage": "Hello! I'm ready to help you now!",
+            "defaultResponse": "I'm here to assist you. What would you like to know?",
+            "responses": {
+                "hello": "Hello! Nice to meet you! How can I help?",
+                "hi": "Hi there! I'm your AI assistant.",
+                "help": "I can help answer questions. Just ask me anything!",
+                "test": "The chatbot is working correctly!",
+                "what can you do": "I can answer questions based on my knowledge base. Try asking me something!"
+            },
+            "keywords": {
+                "help": "I'm here to help! What do you need assistance with?",
+                "thanks": "You're welcome! Happy to help!",
+                "hello": "Hello there! How can I assist you today?"
+            }
+        };
+        
+        window.chatbot.datasetLoader.dataset = fallbackDataset;
+        window.chatbot.datasetLoader.isLoaded = true;
+        window.chatbot.datasetLoader.currentDataset = 'fallback';
+        window.chatbot.clearMessages();
+        window.chatbot.addWelcomeMessage();
+        console.log('✅ Fallback dataset loaded');
+    }
+</script>
+</body>
+</html>
